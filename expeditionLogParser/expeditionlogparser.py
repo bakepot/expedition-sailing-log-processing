@@ -131,7 +131,7 @@ def process_files(log_input, output_file, columns_to_keep, log_filter):
         log_files = sorted(log_files, key=lambda x: os.path.getmtime(os.path.join(log_dir, x)))
     else:
         # Single file was passed in just use it standalone no merging is done.
-        log_files += log_input
+        log_files.append(log_input)
 
     with open(output_file, 'w', newline='') as output_data_file:
         print('Directory: ' + log_dir)
